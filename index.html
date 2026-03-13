@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USA Triathlon Coach of the Year Nominations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --usat-navy: #041E42;
+            --usat-red: #C8102E;
+            --usat-white: #FFFFFF;
+            --usat-light-gray: #F5F5F5;
+            --usat-medium-gray: #E0E0E0;
+            --usat-dark-gray: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background-color: var(--usat-light-gray);
+            color: var(--usat-dark-gray);
+            line-height: 1.6;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--usat-white);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-banner {
+            background: var(--usat-navy);
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-logo {
+            height: 70px;
+            width: auto;
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .header-banner h1 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--usat-white);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header-banner p {
+            color: var(--usat-white);
+            opacity: 0.9;
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .deadline-banner {
+            background: var(--usat-red);
+            color: var(--usat-white);
+            text-align: center;
+            padding: 12px 20px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--usat-navy);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 3px solid var(--usat-red);
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--usat-navy);
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--usat-red);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--usat-medium-gray);
+            border-radius: 4px;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--usat-navy);
+            box-shadow: 0 0 0 3px rgba(4, 30, 66, 0.1);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: grid;
+            gap: 12px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            background: var(--usat-light-gray);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s, box-shadow 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .checkbox-item:hover {
+            background: var(--usat-medium-gray);
+        }
+
+        .checkbox-item.selected {
+            background: rgba(4, 30, 66, 0.08);
+            border-color: var(--usat-navy);
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: var(--usat-navy);
+            cursor: pointer;
+        }
+
+        .checkbox-label {
+            flex: 1;
+        }
+
+        .checkbox-label strong {
+            display: block;
+            color: var(--usat-navy);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .checkbox-label span {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .category-fields {
+            display: none;
+            margin-top: 15px;
+            padding: 20px;
+            background: var(--usat-white);
+            border: 2px solid var(--usat-navy);
+            border-radius: 6px;
+            animation: slideDown 0.3s ease;
+        }
+
+        .category-fields.active {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .category-fields h4 {
+            font-family: 'Barlow Condensed', sans-serif;
+            color: var(--usat-navy);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 16px 30px;
+            background: var(--usat-red);
+            color: var(--usat-white);
+            border: none;
+            border-radius: 4px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #a00d25;
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            background: var(--usat-medium-gray);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--usat-navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .success-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--usat-white);
+        }
+
+        .success-message h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            color: var(--usat-navy);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .success-message p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .another-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--usat-navy);
+            color: var(--usat-white);
+            border: none;
+            border-radius: 4px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .another-btn:hover {
+            background: #062a54;
+        }
+
+        .error-message {
+            color: var(--usat-red);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group.error input,
+        .form-group.error select,
+        .form-group.error textarea {
+            border-color: var(--usat-red);
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(4, 30, 66, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading-overlay.show {
+            display: flex;
+        }
+
+        .loading-spinner {
+            text-align: center;
+            color: var(--usat-white);
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top-color: var(--usat-white);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            .header-banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .header-logo {
+                height: 60px;
+            }
+
+            .header-banner h1 {
+                font-size: 1.5rem;
+            }
+
+            .form-content {
+                padding: 20px;
+            }
+
+            .checkbox-item {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <header class="header-banner">
+            <img src="https://raw.githubusercontent.com/JustinTrolle/USAT-Images/52c71743566619c0f52cc1b80849691cba7c9f20/USA_Triathlon_Education_Logo_Transparent.png" 
+                 alt="USA Triathlon Education" 
+                 class="header-logo">
+            <div class="header-text">
+                <h1>Coach of the Year Nominations</h1>
+                <p>Recognize excellence in triathlon coaching</p>
+            </div>
+        </header>
+
+        <div class="deadline-banner">
+            📅 Nominations Due: [INSERT DEADLINE DATE HERE]
+        </div>
+
+        <div class="form-content" id="formContent">
+            <form id="nominationForm">
+                <!-- Nominator Information -->
+                <div class="section">
+                    <h2 class="section-title">Your Information (Nominator)</h2>
+                    
+                    <div class="form-group">
+                        <label for="nominatorName" class="required">Your Name</label>
+                        <input type="text" id="nominatorName" name="nominatorName" required>
+                        <div class="error-message">Please enter your name</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nominatorEmail" class="required">Your Email</label>
+                        <input type="email" id="nominatorEmail" name="nominatorEmail" required>
+                        <div class="error-message">Please enter a valid email address</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="relationship" class="required">Your Relationship to the Coach</label>
+                        <select id="relationship" name="relationship" required>
+                            <option value="">Select relationship...</option>
+                            <option value="Athlete (Current)">Athlete (Current)</option>
+                            <option value="Athlete (Former)">Athlete (Former)</option>
+                            <option value="Parent of Athlete">Parent of Athlete</option>
+                            <option value="Fellow Coach">Fellow Coach</option>
+                            <option value="Club/Team Administrator">Club/Team Administrator</option>
+                            <option value="Race Director">Race Director</option>
+                            <option value="USA Triathlon Official">USA Triathlon Official</option>
+                            <option value="Colleague">Colleague</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <div class="error-message">Please select your relationship to the coach</div>
+                    </div>
+                </div>
+
+                <!-- Coach Information -->
+                <div class="section">
+                    <h2 class="section-title">Coach Information (Nominee)</h2>
+                    
+                    <div class="form-group">
+                        <label for="coachName" class="required">Coach's Full Name</label>
+                        <input type="text" id="coachName" name="coachName" required>
+                        <div class="error-message">Please enter the coach's name</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="coachOrganization" class="required">Club/Organization</label>
+                        <input type="text" id="coachOrganization" name="coachOrganization" required>
+                        <div class="error-message">Please enter the coach's club or organization</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="coachLocation" class="required">City, State</label>
+                        <input type="text" id="coachLocation" name="coachLocation" placeholder="e.g., Colorado Springs, CO" required>
+                        <div class="error-message">Please enter the coach's location</div>
+                    </div>
+                </div>
+
+                <!-- Category Selection -->
+                <div class="section">
+                    <h2 class="section-title">Award Category(ies)</h2>
+                    <p style="margin-bottom: 15px; color: #666;">Select one or more categories for this nomination. Each category requires its own justification.</p>
+                    
+                    <div class="checkbox-group">
+                        <!-- NCAA/College Coach -->
+                        <div class="checkbox-item" data-category="ncaa">
+                            <input type="checkbox" id="cat_ncaa" name="categories" value="NCAA/College Coach of the Year">
+                            <div class="checkbox-label">
+                                <strong>NCAA/College Coach of the Year</strong>
+                                <span>Collegiate and club coaches at the university level</span>
+                            </div>
+                        </div>
+                        <div class="category-fields" id="fields_ncaa">
+                            <h4>NCAA/College Category Details</h4>
+                            <div class="form-group">
+                                <label for="ncaa_school" class="required">School/University Name</label>
+                                <input type="text" id="ncaa_school" name="ncaa_school">
+                            </div>
+                            <div class="form-group">
+                                <label for="ncaa_conference">Conference</label>
+                                <input type="text" id="ncaa_conference" name="ncaa_conference">
+                            </div>
+                            <div class="form-group">
+                                <label for="ncaa_division" class="required">Division</label>
+                                <select id="ncaa_division" name="ncaa_division">
+                                    <option value="">Select division...</option>
+                                    <option value="Division I">Division I</option>
+                                    <option value="Division II">Division II</option>
+                                    <option value="Division III">Division III</option>
+                                    <option value="Club">Club</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="ncaa_justification" class="required">Why should this coach win NCAA/College Coach of the Year?</label>
+                                <textarea id="ncaa_justification" name="ncaa_justification" placeholder="Describe achievements, impact on athletes, notable results, and contributions to collegiate triathlon..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Coach Educator -->
+                        <div class="checkbox-item" data-category="educator">
+                            <input type="checkbox" id="cat_educator" name="categories" value="Coach Educator of the Year">
+                            <div class="checkbox-label">
+                                <strong>Coach Educator of the Year</strong>
+                                <span>Coaches who excel in educating and developing other coaches</span>
+                            </div>
+                        </div>
+                        <div class="category-fields" id="fields_educator">
+                            <h4>Coach Educator Category Details</h4>
+                            <div class="form-group">
+                                <label for="educator_organizations" class="required">Organizations Where They Educate</label>
+                                <input type="text" id="educator_organizations" name="educator_organizations" placeholder="e.g., USA Triathlon, Regional clinics, Universities">
+                            </div>
+                            <div class="form-group">
+                                <label for="educator_types" class="required">Types of Education Delivered</label>
+                                <select id="educator_types" name="educator_types">
+                                    <option value="">Select primary type...</option>
+                                    <option value="Certification Courses">Certification Courses</option>
+                                    <option value="Clinics/Workshops">Clinics/Workshops</option>
+                                    <option value="Mentorship Programs">Mentorship Programs</option>
+                                    <option value="Online/Digital Education">Online/Digital Education</option>
+                                    <option value="Conference Presentations">Conference Presentations</option>
+                                    <option value="Multiple Types">Multiple Types</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="educator_justification" class="required">Why should this coach win Coach Educator of the Year?</label>
+                                <textarea id="educator_justification" name="educator_justification" placeholder="Describe their impact on coach development, innovative teaching methods, reach, and contributions to coaching education..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Paralympic Coach -->
+                        <div class="checkbox-item" data-category="paralympic">
+                            <input type="checkbox" id="cat_paralympic" name="categories" value="Paralympic Coach of the Year">
+                            <div class="checkbox-label">
+                                <strong>Paralympic Coach of the Year</strong>
+                                <span>Coaches working with para-athletes across all classifications</span>
+                            </div>
+                        </div>
+                        <div class="category-fields" id="fields_paralympic">
+                            <h4>Paralympic Category Details</h4>
+                            <div class="form-group">
+                                <label for="paralympic_classifications" class="required">Athlete Classifications Coached</label>
+                                <input type="text" id="paralympic_classifications" name="paralympic_classifications" placeholder="e.g., PTVI, PTS2-PTS5, PTWC">
+                            </div>
+                            <div class="form-group">
+                                <label for="paralympic_achievements" class="required">Notable Paralympic/Paratriathlon Achievements</label>
+                                <textarea id="paralympic_achievements" name="paralympic_achievements" placeholder="List notable results, Paralympic Games participation, World Championship results, etc."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="paralympic_justification" class="required">Why should this coach win Paralympic Coach of the Year?</label>
+                                <textarea id="paralympic_justification" name="paralympic_justification" placeholder="Describe their impact on para-athlete development, inclusive coaching practices, and contributions to the paratriathlon community..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Draft Legal Coach -->
+                        <div class="checkbox-item" data-category="draftlegal">
+                            <input type="checkbox" id="cat_draftlegal" name="categories" value="Draft Legal Coach of the Year">
+                            <div class="checkbox-label">
+                                <strong>Draft Legal Coach of the Year</strong>
+                                <span>Coaches at all draft legal levels from youth to elite</span>
+                            </div>
+                        </div>
+                        <div class="category-fields" id="fields_draftlegal">
+                            <h4>Draft Legal Category Details</h4>
+                            <div class="form-group">
+                                <label for="draftlegal_level" class="required">Primary Level Coached</label>
+                                <select id="draftlegal_level" name="draftlegal_level">
+                                    <option value="">Select level...</option>
+                                    <option value="Youth">Youth</option>
+                                    <option value="Junior">Junior</option>
+                                    <option value="U23">U23</option>
+                                    <option value="Elite">Elite</option>
+                                    <option value="Multiple Levels">Multiple Levels</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="draftlegal_results" class="required">Notable Draft Legal Race Results</label>
+                                <textarea id="draftlegal_results" name="draftlegal_results" placeholder="List notable athlete results at draft legal events (World Triathlon events, National Championships, etc.)"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="draftlegal_justification" class="required">Why should this coach win Draft Legal Coach of the Year?</label>
+                                <textarea id="draftlegal_justification" name="draftlegal_justification" placeholder="Describe their impact on draft legal racing, athlete development pathway, and contributions to elite development..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Non-Draft Elite Coach -->
+                        <div class="checkbox-item" data-category="nondraft">
+                            <input type="checkbox" id="cat_nondraft" name="categories" value="Non-Draft Elite Coach of the Year">
+                            <div class="checkbox-label">
+                                <strong>Non-Draft Elite Coach of the Year</strong>
+                                <span>Coaches of elite non-drafting athletes (Olympic, 70.3, Ironman distance)</span>
+                            </div>
+                        </div>
+                        <div class="category-fields" id="fields_nondraft">
+                            <h4>Non-Draft Elite Category Details</h4>
+                            <div class="form-group">
+                                <label for="nondraft_distance" class="required">Primary Distance Focus</label>
+                                <select id="nondraft_distance" name="nondraft_distance">
+                                    <option value="">Select distance...</option>
+                                    <option value="Olympic Distance">Olympic Distance</option>
+                                    <option value="70.3/Half Distance">70.3/Half Distance</option>
+                                    <option value="Ironman/Full Distance">Ironman/Full Distance</option>
+                                    <option value="Multiple Distances">Multiple Distances</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="nondraft_achievements" class="required">Notable Athlete Achievements</label>
+                                <textarea id="nondraft_achievements" name="nondraft_achievements" placeholder="List notable athlete results (World Championships, Ironman wins, PTO Tour, etc.)"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="nondraft_justification" class="required">Why should this coach win Non-Draft Elite Coach of the Year?</label>
+                                <textarea id="nondraft_justification" name="nondraft_justification" placeholder="Describe their coaching methodology, athlete results, and impact on long-course triathlon..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Age Group Coach -->
+                        <div class="checkbox-item" data-category="agegroup">
+                            <input type="checkbox" id="cat_agegroup" name="categories" value="Age Group Coach of the Year">
+                            <div class="checkbox-label">
+                                <strong>Age Group Coach of the Year</strong>
+                                <span>Coaches excelling in age group athlete development and performance</span>
+                            </div>
+                        </div>
+                        <div class="category-fields" id="fields_agegroup">
+                            <h4>Age Group Category Details</h4>
+                            <div class="form-group">
+                                <label for="agegroup_club" class="required">Club/Team Name</label>
+                                <input type="text" id="agegroup_club" name="agegroup_club">
+                            </div>
+                            <div class="form-group">
+                                <label for="agegroup_rankings">Ranking References (if applicable)</label>
+                                <input type="text" id="agegroup_rankings" name="agegroup_rankings" placeholder="e.g., USAT Club Rankings position, Ironman Team Rankings">
+                            </div>
+                            <div class="form-group">
+                                <label for="agegroup_justification" class="required">Why should this coach win Age Group Coach of the Year?</label>
+                                <textarea id="agegroup_justification" name="agegroup_justification" placeholder="Describe their impact on age group athletes, team building, athlete progression, and community involvement..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Youth/Junior Coach -->
+                        <div class="checkbox-item" data-category="youth">
+                            <input type="checkbox" id="cat_youth" name="categories" value="Youth/Junior Coach of the Year">
+                            <div class="checkbox-label">
+                                <strong>Youth/Junior Coach of the Year</strong>
+                                <span>Coaches focused on youth development and introduction to triathlon</span>
+                            </div>
+                        </div>
+                        <div class="category-fields" id="fields_youth">
+                            <h4>Youth/Junior Category Details</h4>
+                            <div class="form-group">
+                                <label for="youth_agegroups" class="required">Age Groups Primarily Coached</label>
+                                <select id="youth_agegroups" name="youth_agegroups">
+                                    <option value="">Select age group...</option>
+                                    <option value="7-10 years">7-10 years</option>
+                                    <option value="11-14 years">11-14 years</option>
+                                    <option value="15-17 years">15-17 years</option>
+                                    <option value="Multiple Youth Age Groups">Multiple Youth Age Groups</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="youth_program">Development Program Name</label>
+                                <input type="text" id="youth_program" name="youth_program" placeholder="e.g., USAT Youth Program, Club Junior Team, School Program">
+                            </div>
+                            <div class="form-group">
+                                <label for="youth_justification" class="required">Why should this coach win Youth/Junior Coach of the Year?</label>
+                                <textarea id="youth_justification" name="youth_justification" placeholder="Describe their impact on youth development, program growth, athlete retention, and creating a positive introduction to triathlon..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">Submit Nomination</button>
+            </form>
+        </div>
+
+        <!-- Success Message -->
+        <div class="success-message" id="successMessage">
+            <div class="success-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
+            </div>
+            <h2>Thank You!</h2>
+            <p>Your nomination has been submitted successfully. We appreciate you taking the time to recognize coaching excellence.</p>
+            <button class="another-btn" onclick="resetForm()">Submit Another Nomination</button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Submitting your nomination...</p>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // CONFIGURATION - UPDATE THIS URL
+        // ============================================
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYDwFLcU9nIuZN95SHKiHS0jJ__klrL0GHa9aDT2s4f8y8w2d9Bj9qxL4Jeoz7edA4dw/exec';
+        // ============================================
+
+        // Category toggle functionality
+        document.querySelectorAll('.checkbox-item').forEach(item => {
+            const checkbox = item.querySelector('input[type="checkbox"]');
+            const category = item.dataset.category;
+            const fieldsContainer = document.getElementById(`fields_${category}`);
+
+            item.addEventListener('click', (e) => {
+                if (e.target.tagName !== 'INPUT') {
+                    checkbox.checked = !checkbox.checked;
+                }
+                
+                item.classList.toggle('selected', checkbox.checked);
+                fieldsContainer.classList.toggle('active', checkbox.checked);
+
+                // Set required attributes based on checkbox state
+                const requiredFields = fieldsContainer.querySelectorAll('input, select, textarea');
+                requiredFields.forEach(field => {
+                    const label = fieldsContainer.querySelector(`label[for="${field.id}"]`);
+                    if (label && label.classList.contains('required')) {
+                        field.required = checkbox.checked;
+                    }
+                });
+            });
+        });
+
+        // Form validation
+        function validateForm() {
+            let isValid = true;
+            const form = document.getElementById('nominationForm');
+            
+            // Check if at least one category is selected
+            const checkedCategories = form.querySelectorAll('input[name="categories"]:checked');
+            if (checkedCategories.length === 0) {
+                alert('Please select at least one award category.');
+                return false;
+            }
+
+            // Validate required fields
+            form.querySelectorAll('[required]').forEach(field => {
+                const formGroup = field.closest('.form-group');
+                if (!field.value.trim()) {
+                    formGroup.classList.add('error');
+                    isValid = false;
+                } else {
+                    formGroup.classList.remove('error');
+                }
+            });
+
+            // Validate email
+            const email = document.getElementById('nominatorEmail');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value)) {
+                email.closest('.form-group').classList.add('error');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // Form submission
+        document.getElementById('nominationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!validateForm()) {
+                return;
+            }
+
+            const loading = document.getElementById('loadingOverlay');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            loading.classList.add('show');
+            submitBtn.disabled = true;
+
+            // Collect base data
+            const baseData = {
+                timestamp: new Date().toISOString(),
+                nominatorName: document.getElementById('nominatorName').value.trim(),
+                nominatorEmail: document.getElementById('nominatorEmail').value.trim(),
+                relationship: document.getElementById('relationship').value,
+                coachName: document.getElementById('coachName').value.trim(),
+                coachOrganization: document.getElementById('coachOrganization').value.trim(),
+                coachLocation: document.getElementById('coachLocation').value.trim()
+            };
+
+            // Collect submissions for each selected category
+            const submissions = [];
+            const checkedCategories = document.querySelectorAll('input[name="categories"]:checked');
+
+            checkedCategories.forEach(checkbox => {
+                const category = checkbox.closest('.checkbox-item').dataset.category;
+                const submission = { ...baseData, category: checkbox.value };
+
+                // Add category-specific fields
+                switch(category) {
+                    case 'ncaa':
+                        submission.categoryField1 = document.getElementById('ncaa_school').value.trim();
+                        submission.categoryField2 = document.getElementById('ncaa_conference').value.trim();
+                        submission.categoryField3 = document.getElementById('ncaa_division').value;
+                        submission.justification = document.getElementById('ncaa_justification').value.trim();
+                        break;
+                    case 'educator':
+                        submission.categoryField1 = document.getElementById('educator_organizations').value.trim();
+                        submission.categoryField2 = document.getElementById('educator_types').value;
+                        submission.categoryField3 = '';
+                        submission.justification = document.getElementById('educator_justification').value.trim();
+                        break;
+                    case 'paralympic':
+                        submission.categoryField1 = document.getElementById('paralympic_classifications').value.trim();
+                        submission.categoryField2 = document.getElementById('paralympic_achievements').value.trim();
+                        submission.categoryField3 = '';
+                        submission.justification = document.getElementById('paralympic_justification').value.trim();
+                        break;
+                    case 'draftlegal':
+                        submission.categoryField1 = document.getElementById('draftlegal_level').value;
+                        submission.categoryField2 = document.getElementById('draftlegal_results').value.trim();
+                        submission.categoryField3 = '';
+                        submission.justification = document.getElementById('draftlegal_justification').value.trim();
+                        break;
+                    case 'nondraft':
+                        submission.categoryField1 = document.getElementById('nondraft_distance').value;
+                        submission.categoryField2 = document.getElementById('nondraft_achievements').value.trim();
+                        submission.categoryField3 = '';
+                        submission.justification = document.getElementById('nondraft_justification').value.trim();
+                        break;
+                    case 'agegroup':
+                        submission.categoryField1 = document.getElementById('agegroup_club').value.trim();
+                        submission.categoryField2 = document.getElementById('agegroup_rankings').value.trim();
+                        submission.categoryField3 = '';
+                        submission.justification = document.getElementById('agegroup_justification').value.trim();
+                        break;
+                    case 'youth':
+                        submission.categoryField1 = document.getElementById('youth_agegroups').value;
+                        submission.categoryField2 = document.getElementById('youth_program').value.trim();
+                        submission.categoryField3 = '';
+                        submission.justification = document.getElementById('youth_justification').value.trim();
+                        break;
+                }
+
+                submissions.push(submission);
+            });
+
+            try {
+                // Send each submission as a separate row
+                for (const submission of submissions) {
+                    await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(submission)
+                    });
+                }
+
+                // Show success message
+                document.getElementById('formContent').style.display = 'none';
+                document.getElementById('successMessage').classList.add('show');
+
+            } catch (error) {
+                console.error('Submission error:', error);
+                alert('There was an error submitting your nomination. Please try again.');
+            } finally {
+                loading.classList.remove('show');
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Reset form for another submission
+        function resetForm() {
+            document.getElementById('nominationForm').reset();
+            document.querySelectorAll('.checkbox-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            document.querySelectorAll('.category-fields').forEach(fields => {
+                fields.classList.remove('active');
+            });
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.classList.remove('error');
+            });
+            document.getElementById('formContent').style.display = 'block';
+            document.getElementById('successMessage').classList.remove('show');
+            window.scrollTo(0, 0);
+        }
+
+        // Clear error on input
+        document.querySelectorAll('input, select, textarea').forEach(field => {
+            field.addEventListener('input', () => {
+                field.closest('.form-group').classList.remove('error');
+            });
+        });
+    </script>
+</body>
+</html>
