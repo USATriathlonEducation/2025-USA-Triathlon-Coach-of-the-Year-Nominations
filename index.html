@@ -512,38 +512,6 @@
                             </div>
                         </div>
 
-                        <!-- Coach Educator -->
-                        <div class="checkbox-item" data-category="educator">
-                            <input type="checkbox" id="cat_educator" name="categories" value="Coach Educator of the Year">
-                            <div class="checkbox-label">
-                                <strong>Coach Educator of the Year</strong>
-                                <span>Coaches who excel in educating and developing other coaches</span>
-                            </div>
-                        </div>
-                        <div class="category-fields" id="fields_educator">
-                            <h4>Coach Educator Category Details</h4>
-                            <div class="form-group">
-                                <label for="educator_organizations" class="required">Organizations Where They Educate</label>
-                                <input type="text" id="educator_organizations" name="educator_organizations" placeholder="e.g., USA Triathlon, Regional clinics, Universities">
-                            </div>
-                            <div class="form-group">
-                                <label for="educator_types" class="required">Types of Education Delivered</label>
-                                <select id="educator_types" name="educator_types">
-                                    <option value="">Select primary type...</option>
-                                    <option value="Certification Courses">Certification Courses</option>
-                                    <option value="Clinics/Workshops">Clinics/Workshops</option>
-                                    <option value="Mentorship Programs">Mentorship Programs</option>
-                                    <option value="Online/Digital Education">Online/Digital Education</option>
-                                    <option value="Conference Presentations">Conference Presentations</option>
-                                    <option value="Multiple Types">Multiple Types</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="educator_justification" class="required">Why should this coach win Coach Educator of the Year?</label>
-                                <textarea id="educator_justification" name="educator_justification" placeholder="Describe their impact on coach development, innovative teaching methods, reach, and contributions to coaching education..."></textarea>
-                            </div>
-                        </div>
-
                         <!-- Paralympic Coach -->
                         <div class="checkbox-item" data-category="paralympic">
                             <input type="checkbox" id="cat_paralympic" name="categories" value="Paralympic Coach of the Year">
@@ -586,7 +554,7 @@
                                     <option value="Junior">Junior</option>
                                     <option value="U23">U23</option>
                                     <option value="Elite">Elite</option>
-                                    <option value="Multiple Levels">Multiple Levels</option>
+                                    <option value="Age Group Draft Legal">Age Group Draft Legal</option>
                                 </select>
                             </div>
                             <div class="form-group">
@@ -613,6 +581,7 @@
                                 <label for="nondraft_distance" class="required">Primary Distance Focus</label>
                                 <select id="nondraft_distance" name="nondraft_distance">
                                     <option value="">Select distance...</option>
+                                    <option value="Sprint Distance">Sprint Distance</option>
                                     <option value="Olympic Distance">Olympic Distance</option>
                                     <option value="70.3/Half Distance">70.3/Half Distance</option>
                                     <option value="Ironman/Full Distance">Ironman/Full Distance</option>
@@ -667,10 +636,10 @@
                                 <label for="youth_agegroups" class="required">Age Groups Primarily Coached</label>
                                 <select id="youth_agegroups" name="youth_agegroups">
                                     <option value="">Select age group...</option>
-                                    <option value="7-10 years">7-10 years</option>
-                                    <option value="11-14 years">11-14 years</option>
-                                    <option value="15-17 years">15-17 years</option>
-                                    <option value="Multiple Youth Age Groups">Multiple Youth Age Groups</option>
+                                    <option value="13 and Under">13 and Under</option>
+                                    <option value="Youth 14 & 15 Years">Youth 14 & 15 Years</option>
+                                    <option value="Junior 16-19 Years">Junior 16-19 Years</option>
+                                    <option value="Multiple Youth and Junior Age Groups">Multiple Youth and Junior Age Groups</option>
                                 </select>
                             </div>
                             <div class="form-group">
@@ -816,12 +785,6 @@
                         submission.categoryField2 = document.getElementById('ncaa_conference').value.trim();
                         submission.categoryField3 = document.getElementById('ncaa_division').value;
                         submission.justification = document.getElementById('ncaa_justification').value.trim();
-                        break;
-                    case 'educator':
-                        submission.categoryField1 = document.getElementById('educator_organizations').value.trim();
-                        submission.categoryField2 = document.getElementById('educator_types').value;
-                        submission.categoryField3 = '';
-                        submission.justification = document.getElementById('educator_justification').value.trim();
                         break;
                     case 'paralympic':
                         submission.categoryField1 = document.getElementById('paralympic_classifications').value.trim();
